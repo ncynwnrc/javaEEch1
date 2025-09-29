@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        https://www.springframework.org/schema/context/spring-context.xsd">
+    <!-- 启用注解驱动的依赖注入 -->
+    <context:component-scan base-package="annotation">
+        <!-- 可以添加过滤器来更精确地控制哪些注解需要被扫描 -->
+        <!-- 默认情况下会扫描@Component及其派生注解(@Controller, @Service, @Repository) -->
+    </context:component-scan>
+
+</beans>
+

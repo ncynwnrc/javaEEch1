@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <!-- 将指定类TestDaoImpl配置给Spring，让Spring创建其实例 -->
+    <bean id="teacher" class="dao.Teacher">
+        <constructor-arg name="tid" value="18"/>
+        <constructor-arg name="name" value="张三"/>
+    </bean>
+    <bean id="student" class="dao.Student">
+
+        <constructor-arg name="sid" value="11"/>
+        <constructor-arg name="name" value="张三"/>
+        <constructor-arg name="age" value="18"/>
+
+    </bean>
+    <bean id="school" class="dao.School">
+        <property name="stu" ref="student"/>
+        <property name="id" value="1"/>
+    </bean>
+    <bean id="mix" class="dao.Mix">
+        <property name="myList">
+            <list>
+                <value>list01</value>
+                <value>list02</value>
+            </list>
+        </property>
+        <property name="myArray">
+            <array>
+                <value>array01</value>
+                <value>array02</value>
+            </array>
+        </property>
+        <property name="myMap">
+            <map>
+                <entry key="key01" value="map01"/>
+                <entry key="key02" value="map02"/>
+            </map>
+        </property>
+    </bean>
+    <bean id="person" class="dao.Person">
+        <constructor-arg name="name" value="张三"/>
+        <constructor-arg name="pid" value="1"/>
+    </bean>
+</beans>
+<!-- 配置文件 -->

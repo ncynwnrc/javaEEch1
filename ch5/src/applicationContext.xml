@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+
+
+        http://www.springframework.org/schema/aop
+        http://www.springframework.org/schema/aop/spring-aop.xsd">
+        <!-- 定义目标对象 -->
+    <bean id="testDao" class="dao.TestDaoImpl"/>
+    <!-- 定义切面对象 -->
+    <bean id="myAspect" class="AspectJ.xml.MyAspect"/>
+    <!-- AOP配置 -->
+    <aop:config>
+        <!--配置切面-->
+        <aop:aspect ref="myAspect">
+            <aop:pointcut id="myPoinCut" expression="execution(* dao.*.*(..))"/>
+            <aop:before method="before" pointcut-ref="myPoinCut"/>
+            <aop:after-returning method="afterReturning" pointcut-ref="myPoinCut"/>
+            <aop:around method="around" pointcut-ref="myPoinCut"/>
+            <aop:after-throwing method="except" pointcut-ref="myPoinCut" throwing="e"/>
+            <aop:after method="after" pointcut-ref="myPoinCut"/>
+
+        </aop:aspect>
+        
+    </aop:config>
+</beans>
+
